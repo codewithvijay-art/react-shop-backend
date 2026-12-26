@@ -1,0 +1,32 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Update Product</title>
+</head>
+<body>
+
+    <h1>Update Product</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <input type="text" name="name"
+               value="{{ product.name }}">
+
+        <br><br>
+
+        <input type="number" name="price"
+               value="{{ product.price }}">
+
+        <br><br>
+
+        <textarea name="description">{{ product.description }}</textarea>
+
+        <br><br>
+
+        <button type="submit">Update Product</button>
+    </form>
+
+</body>
+</html>
