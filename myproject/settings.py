@@ -31,14 +31,17 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-%%kejr(&mho^^koot4a0byxoe=-v^nwu-l))&iu1l*e*l42bh('
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = os.getenv("DEBUG", "False").lower() == "true"
 
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
     "react-shop-backend-indol.vercel.app",
 ]
-
+CSRF_TRUSTED_ORIGINS = [
+    "https://react-shop-evdf.vercel.app",
+    "https://react-shop-backend-indol.vercel.app",
+]
 # Application definition
 
 INSTALLED_APPS = [
@@ -174,6 +177,7 @@ MAILERS = {
 
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
+    "https://react-shop-evdf.vercel.app",
 ]
 
 MEDIA_URL = '/media/'
