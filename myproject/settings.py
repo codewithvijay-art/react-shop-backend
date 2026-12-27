@@ -90,19 +90,40 @@ TEMPLATES = [
 WSGI_APPLICATION = 'myproject.wsgi.application'
 
 
-# Database
-# https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
-DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.mysql',
-        'NAME': 'django_shop',
-        'USER': 'root',
-        'PASSWORD': 'vijay_krishna914',
-        'HOST': 'localhost',
-        'PORT': '3306',
+# Database Configuration
+
+
+
+USE_TIDB = os.getenv("USE_TIDB", "False").lower() == "true"
+
+if USE_TIDB:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django_tidb",
+            "NAME": os.getenv("TIDB_NAME"),
+            "USER": os.getenv("TIDB_USER"),
+            "PASSWORD": os.getenv("TIDB_PASSWORD"),
+            "HOST": os.getenv("TIDB_HOST"),
+            "PORT": os.getenv("TIDB_PORT", "4000"),
+            "OPTIONS": {
+                "ssl": {
+                    "ca": str(BASE_DIR / "certs" / "isrgrootx1.pem"),
+                },
+            },
+        }
     }
-}
+else:
+    DATABASES = {
+        "default": {
+            "ENGINE": "django.db.backends.mysql",
+            "NAME": "django_shop",
+            "USER": "root",
+            "PASSWORD": os.getenv("LOCAL_DB_PASSWORD"),
+            "HOST": "localhost",
+            "PORT": "3306",
+        }
+    }
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators
