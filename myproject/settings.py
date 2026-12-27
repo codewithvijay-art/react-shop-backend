@@ -37,6 +37,7 @@ ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
     "react-shop-backend-indol.vercel.app",
+    "react-shop-backend-4npn7dmpi-codewithvijay-arts-projects.vercel.app",
 ]
 CSRF_TRUSTED_ORIGINS = [
     "https://react-shop-evdf.vercel.app",
