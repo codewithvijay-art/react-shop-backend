@@ -16,6 +16,9 @@ class ProductSerializer(serializers.ModelSerializer):
             8: "https://res.cloudinary.com/l3qb6p5i/image/upload/v1798356873/nokia.jpg",
             10: "https://res.cloudinary.com/l3qb6p5i/image/upload/v1798357933/nothing.jpg",
             11: "https://res.cloudinary.com/l3qb6p5i/image/upload/v1798356888/41Aa2smwv-L.jpg",
+            12: "https://res.cloudinary.com/l3qb6p5i/image/upload/v1798434841/smartwatch.jpg",
+            30003: "https://res.cloudinary.com/l3qb6p5i/image/upload/v1798434841/smartwatch.jpg",
+
         }
 
         return cloudinary_images.get(obj.id)
