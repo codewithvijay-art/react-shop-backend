@@ -99,6 +99,7 @@ def product_api(request):
 
     # CREATE NEW PRODUCT - ADMIN ONLY
     elif request.method == 'POST':
+        print("UPLOADED FILES:", request.FILES)
         serializer = ProductSerializer(data=request.data)
 
         if serializer.is_valid():

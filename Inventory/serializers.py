@@ -5,9 +5,14 @@ from .models import Product, Order
 
 class ProductSerializer(serializers.ModelSerializer):
 
-    image = serializers.SerializerMethodField()
+    image = serializers.ImageField(
+        required=False,
+        allow_null=True
+    )
 
-    def get_image(self, obj):
+    def to_representation(self, instance):
+
+        data = super().to_representation(instance)
 
         cloudinary_images = {
             1: "https://res.cloudinary.com/l3qb6p5i/image/upload/v1798356275/apple.jpg",
@@ -18,10 +23,12 @@ class ProductSerializer(serializers.ModelSerializer):
             11: "https://res.cloudinary.com/l3qb6p5i/image/upload/v1798356888/41Aa2smwv-L.jpg",
             12: "https://res.cloudinary.com/l3qb6p5i/image/upload/v1798434841/smartwatch.jpg",
             30003: "https://res.cloudinary.com/l3qb6p5i/image/upload/v1798434841/smartwatch.jpg",
-
         }
 
-        return cloudinary_images.get(obj.id)
+        if not data.get('image'):
+            data['image'] = cloudinary_images.get(instance.id)
+
+        return data
 
     class Meta:
         model = Product
